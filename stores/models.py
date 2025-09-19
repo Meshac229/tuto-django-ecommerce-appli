@@ -8,6 +8,7 @@ class Product(models.Model):
     inventory = models.IntegerField(default=1)
     category = models.ForeignKey('Category', on_delete=models.PROTECT)
     promotion = models.ManyToManyField('Promotion', related_name='products')
+    transport_cost = models.DecimalField(max_digits=8, decimal_places=2, default=0.00)
 
 class Promotion(models.Model):
     description = models.CharField(max_length = 255)
